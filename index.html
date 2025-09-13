@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="calculator-container">
+    <h1>Calculator</h1>
+
+    <form method="POST">
+        <input type="text" name="expression" id="expression" placeholder="0" autocomplete="off">
+
+        <div class="buttons">
+            <div class="row">
+                <button type="button" onclick="press('7')">7</button>
+                <button type="button" onclick="press('8')">8</button>
+                <button type="button" onclick="press('9')">9</button>
+                <button type="button" onclick="press('/')">/</button>
+            </div>
+            <div class="row">
+                <button type="button" onclick="press('4')">4</button>
+                <button type="button" onclick="press('5')">5</button>
+                <button type="button" onclick="press('6')">6</button>
+                <button type="button" onclick="press('*')">*</button>
+            </div>
+            <div class="row">
+                <button type="button" onclick="press('1')">1</button>
+                <button type="button" onclick="press('2')">2</button>
+                <button type="button" onclick="press('3')">3</button>
+                <button type="button" onclick="press('-')">-</button>
+            </div>
+            <div class="row">
+                <button type="button" onclick="press('0')">0</button>
+                <button type="button" onclick="press('.')">.</button>
+                <button type="button" onclick="press('(')">(</button>
+                <button type="button" onclick="press(')')">)</button>
+            </div>
+            <div class="row">
+                <button type="button" onclick="press('sin(')">sin</button>
+                <button type="button" onclick="press('cos(')">cos</button>
+                <button type="button" onclick="press('tan(')">tan</button>
+                <button type="button" onclick="press('sqrt(')">√</button>
+            </div>
+            <div class="row">
+                <button type="button" onclick="press('C')">C</button>
+                <button type="submit" class="equals">=</button>
+                <button type="button" onclick="press('+')">+</button>
+            </div>
+        </div>
+    </form>
+
+    {% if result %}
+        <h2>Result: {{ result }}</h2>
+    {% endif %}
+</div>
+
+<script>
+function press(key){
+    var display = document.getElementById('expression');
+    if(key === "C") display.value = "";
+    else display.value += key;
+}
+
+// Keyboard support
+document.addEventListener('keydown', function(e){
+    var allowed = "0123456789+-*/().";
+    var display = document.getElementById('expression');
+    if(allowed.includes(e.key)) display.value += e.key;
+    if(e.key === "Enter") document.querySelector('.equals').click();
+    if(e.key === "Backspace") display.value = display.value.slice(0, -1);
+});
+</script>
+</body>
+</html>
